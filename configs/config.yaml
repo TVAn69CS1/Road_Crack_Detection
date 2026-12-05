@@ -1,0 +1,27 @@
+project:
+  name: Road_Crack_Detection
+  random_seed: 42
+
+preprocessing:
+  color_space: LAB
+  gaussian_sigma: 25
+  clahe_clip_limit: 2.0
+  clahe_grid_size: 8
+  median_kernel: 3
+
+detection:
+  blackhat_kernel: 15
+  frangi_sigma_min: 1
+  frangi_sigma_max: 3
+  blackhat_weight: 0.4
+  frangi_weight: 0.6
+
+thresholding:
+  method: otsu
+
+postprocessing:
+  closing_kernel: 3
+  skeleton_length_threshold: 25
+
+evaluation:
+  skeleton_tolerance: 3
