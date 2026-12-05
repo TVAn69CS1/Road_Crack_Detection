@@ -7,12 +7,11 @@ venv/
 .vscode/
 .env
 
-data/raw/*
+# Ignore generated processed data
 data/processed/*
-data/ground_truth/*
-!data/raw/.gitkeep
 !data/processed/.gitkeep
-!data/ground_truth/.gitkeep
+
+# Keep raw images and ground truth in GitHub
 
 results/intermediate/*
 results/masks/*
