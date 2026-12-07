@@ -72,3 +72,24 @@ Black-hat, percentile threshold: Skeleton F1 0.1786, pixel F1 0.0875, IoU
 many false positives; this is only the best among the current tested options,
 not a final-quality segmentation. Keep the 69-image test split untouched for
 Vũ's final pipeline evaluation.
+
+## Module 4: post-processing, evaluation, and integration
+
+```powershell
+python -X utf8 -m src.main --split test --recompute-preprocessing
+python -X utf8 -m experiments.ablation_study --split test
+python -X utf8 -m experiments.compare_methods --split validation
+python -X utf8 -m pytest -v
+```
+
+Module 4 (`src/postprocessing/postprocessing.py` and `src/evaluation/evaluation.py`) completes the pipeline:
+1. Morphological Closing with a `3x3` ellipse kernel (`closing_kernel: 3`, `closing_shape: ellipse`).
+2. Topological skeletonization via `skimage.morphology.skeletonize`.
+3. Per-component measurement of `skeleton_length`, `mean_width`, and `slenderness = skeleton_length / mean_width`.
+4. Connected-component filtering (`skeleton_length >= 35`, `min_slenderness >= 8.0`).
+5. Restoring the original binary mask pixels of accepted components (`restore_original: true`).
+6. Re-applying the HSV road-marking exclusion mask to guarantee zero boundary leakage.
+
+Outputs are written to `results/masks/final/`, `results/overlays/final/`, `results/overlays/comparison/`, `results/figures/`, and `results/metrics/` (`evaluation_<split>.csv`, `evaluation_summary_<split>.csv`, `runtime_<split>.csv`, `runtime_summary_<split>.csv`). Compact summary tables are saved in `docs/results/`.
+
+On the held-out 69-image `test` split, the full pipeline achieves Pixel Precision `0.1695`, Recall `0.4748`, F1/Dice `0.2289`, IoU `0.1332`, Skeleton Precision `0.4624`, Skeleton Recall `0.6333`, Skeleton F1 `0.5056`, with `0` road-marking overlap pixels and mean post-processing time `18.1 ms/image` (`893.5 ms/image` end-to-end including intermediate exports and overlays).

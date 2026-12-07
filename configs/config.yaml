@@ -5,6 +5,7 @@ project:
 preprocessing:
   input_color_space: RGB
   color_space: LAB
+  active_branch: clahe_bilateral
   gaussian_sigma: 25
   clahe_clip_limit: 2.0
   clahe_grid_size: 8
@@ -14,6 +15,7 @@ preprocessing:
   bilateral_sigma_space: 50
 
 detection:
+  active_feature: blackhat
   blackhat_kernel: 15
   frangi_sigma_min: 1
   frangi_sigma_max: 3
@@ -26,15 +28,19 @@ detection:
   gabor_angles: [0, 45, 90, 135]
 
 thresholding:
-  method: otsu
+  method: percentile
   absolute_threshold: 0.35
-  percentile: 92
-  low_percentile: 82
-  high_percentile: 95
+  percentile: 95
+  low_percentile: 94
+  high_percentile: 98.5
 
 postprocessing:
   closing_kernel: 3
-  skeleton_length_threshold: 25
+  closing_shape: ellipse
+  skeleton_length_threshold: 35
+  min_slenderness: 8.0
+  min_area: 0
+  restore_original: true
 
 evaluation:
   skeleton_tolerance: 3

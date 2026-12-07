@@ -1,8 +1,4 @@
-"""Compare An/Nguyen options on validation data against crack ground truth.
-
-Run from the repository root with ``python -X utf8 -m experiments.compare_upstream_validation``.
-The test split is intentionally not read by this experiment.
-"""
+"""Compare An/Nguyen options on validation data against crack ground truth."""
 from __future__ import annotations
 
 import csv
